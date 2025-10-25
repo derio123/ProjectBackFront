@@ -1,0 +1,13 @@
+FROM php:8.1-fpm
+
+# Instalar extensões do PHP
+RUN apt-get update && apt-get install -y \
+    zip unzip git curl libpng-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql gd
+
+# Instalar Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Configurar diretório de trabalho
+WORKDIR /var/www/html
